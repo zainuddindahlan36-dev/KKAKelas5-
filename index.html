@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Berpikir Komputasional - Kelas 5 SD</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --bg: #EEF2FF;
+            --card: #FFFFFF;
+            --text: #1F2937;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--card);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 3px dashed #C7D2FE;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        h1 { color: var(--primary); font-size: 1.6rem; margin: 0 0 5px 0; }
+        .badge {
+            background: #DBEAFE; color: #1E40AF;
+            padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold;
+        }
+        .nav-tabs {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px;
+        }
+        .tab-btn {
+            background: #E0E7FF; border: none; padding: 10px 5px; border-radius: 12px;
+            font-weight: bold; color: var(--primary); cursor: pointer; font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .tab-btn.active { background: var(--primary); color: white; }
+        .section { display: none; animation: fadeIn 0.3s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card-materi {
+            background: #F8FAFC; border-left: 5px solid var(--primary);
+            padding: 15px; border-radius: 10px; margin-bottom: 15px;
+        }
+        .card-materi h3 { margin: 0 0 8px 0; color: var(--primary); }
+        
+        input[type="text"], select {
+            width: 100%; padding: 12px; margin: 8px 0 15px 0;
+            border: 2px solid #CBD5E1; border-radius: 10px; font-size: 1rem;
+        }
+        .btn {
+            width: 100%; padding: 14px; border: none; border-radius: 12px;
+            font-size: 1rem; font-weight: bold; cursor: pointer; color: white;
+            background: var(--secondary); margin-top: 10px; transition: 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-docs { background: #2563EB; text-decoration: none; display: inline-block; text-align: center; }
+
+        /* Game Algoritma */
+        .step-item {
+            background: #FEF3C7; border: 2px solid var(--accent); padding: 12px;
+            margin: 8px 0; border-radius: 10px; cursor: pointer; font-weight: bold;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .selected-box {
+            min-height: 60px; border: 2px dashed #94A3B8; border-radius: 10px;
+            padding: 10px; margin-bottom: 15px; background: #F1F5F9;
+        }
+
+        /* Kuis */
+        .quiz-q { margin-bottom: 18px; background: #F8FAFC; padding: 15px; border-radius: 12px; }
+        .quiz-opt { display: block; margin: 8px 0; cursor: pointer; }
+        .result-box {
+            text-align: center; padding: 20px; background: #ECFDF5;
+            border: 2px solid var(--secondary); border-radius: 15px; margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">Koding & Kecerdasan Artifisial • Kelas 5 SD</span>
+        <h1>🚀 Petualangan Berpikir Komputasional</h1>
+    </header>
+
+    <!-- Navigasi -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab('home', this)">🏠 Mulai</button>
+        <button class="tab-btn" onclick="showTab('materi', this)">📚 Materi</button>
+        <button class="tab-btn" onclick="showTab('game', this)">🎮 Game</button>
+        <button class="tab-btn" onclick="showTab('kuis', this)">📝 Kuis</button>
+    </div>
+
+    <!-- 1. HALAMAN MULAI & INTEGRASI GOOGLE DOCS -->
+    <div id="home" class="section active">
+        <h3>Halo, Calon Programmer Hebat! 👋</h3>
+        <p>Masukkan namamu sebelum memulai petualangan belajar hari ini:</p>
+        <label><strong>Nama Lengkap:</strong></label>
+        <input type="text" id="namaSiswa" placeholder="Contoh: Budi Santoso">
+        
+        <label><strong>Kelas:</strong></label>
+        <select id="kelasSiswa">
+            <option value="5A">Kelas 5A</option>
+            <option value="5B">Kelas 5B</option>
+            <option value="5C">Kelas 5C</option>
+        </select>
+
+        <button class="btn" onclick="mulaiBelajar()">Mulai Petualangan ➡️</button>
+
+        <hr style="margin: 25px 0; border: 1px solid #E2E8F0;">
+        <h4>📄 Bahan Ajar & LKPD (Google Docs)</h4>
+        <p style="font-size: 0.9rem;">Unduh atau baca Lembar Kerja Peserta Didik (LKPD) melalui tautan di bawah ini:</p>
+        <!-- GANTI LINK DI BAWAH DENGAN LINK GOOGLE DOCS ANDA -->
+        <a href="https://docs.google.com/document/d/GANTI_DENGAN_ID_DOKUMEN_ANDA" target="_blank" class="btn btn-docs">
+            Buka LKPD di Google Docs 🔗
+        </a>
+    </div>
+
+    <!-- 2. HALAMAN MATERI -->
+    <div id="materi" class="section">
+        <h3>4 Pilar Berpikir Komputasional</h3>
+        <div class="card-materi">
+            <h3>1. 🧩 Dekomposisi (Memecah Masalah)</h3>
+            <p>Memecah masalah besar menjadi bagian-bagian kecil agar mudah diselesaikan.<br>
+            <em>Contoh:</em> Membersihkan kamar dipecah menjadi merapikan kasur, menyapu lantai, dan menata buku.</p>
+        </div>
+        <div class="card-materi" style="border-color: #10B981;">
+            <h3>2. 🔍 Pengenalan Pola</h3>
+            <p>Mencari kesamaan atau keteraturan dalam suatu masalah.<br>
+            <em>Contoh:</em> Melihat pola urutan angka 2, 4, 6, 8 (selalu bertambah 2).</p>
+        </div>
+        <div class="card-materi" style="border-color: #F59E0B;">
+            <h3>3. 🎯 Abstraksi</h3>
+            <p>Fokus pada informasi yang penting saja dan mengabaikan hal yang tidak perlu.<br>
+            <em>Contoh:</em> Saat membuat peta jalan ke sekolah, kita hanya menggambar jalan dan belokan, tidak perlu menggambar setiap pohon.</p>
+        </div>
+        <div class="card-materi" style="border-color: #EC4899;">
+            <h3>4. 📋 Algoritma</h3>
+            <p>Menyusun langkah-langkah penyelesaian masalah secara berurutan dan logis.<br>
+            <em>Contoh:</em> Resep langkah demi langkah membuat mie instan.</p>
+        </div>
+        <button class="btn" onclick="showTab('game', document.querySelectorAll('.tab-btn')[2])">Lanjut ke Permainan 🎮</button>
+    </div>
+
+    <!-- 3. HALAMAN GAME INTERAKTIF -->
+    <div id="game" class="section">
+        <h3>🎮 Misi Algoritma: Membuat Teh Manis</h3>
+        <p>Klik langkah-langkah di bawah secara <strong>berurutan dari awal hingga akhir</strong>!</p>
+        
+        <div class="selected-box" id="urutanDipilih">
+            <em>Urutan pilihanmu akan muncul di sini...</em>
+        </div>
+
+        <div id="pilihanLangkah">
+            <div class="step-item" onclick="pilihLangkah(this, 3)">3. Tuangkan air panas ke dalam gelas ♨️</div>
+            <div class="step-item" onclick="pilihLangkah(this, 1)">1. Siapkan gelas, teh celup, dan gula 🥛</div>
+            <div class="step-item" onclick="pilihLangkah(this, 4)">4. Aduk hingga gula larut dan teh siap diminum 🥄</div>
+            <div class="step-item" onclick="pilihLangkah(this, 2)">2. Masukkan teh celup dan gula ke gelas 🍵</div>
+        </div>
+
+        <button class="btn" style="background: #64748B;" onclick="resetGame()">Ulangi Urutan 🔄</button>
+        <p id="feedbackGame" style="font-weight: bold; text-align: center; margin-top: 10px;"></p>
+    </div>
+
+    <!-- 4. HALAMAN KUIS & KIRIM KE SPREADSHEET -->
+    <div id="kuis" class="section">
+        <h3>📝 Kuis Evaluasi Pemahaman</h3>
+        <form id="quizForm">
+            <div class="quiz-q">
+                <p><strong>1. Memecah tugas membuat kue menjadi menyiapkan bahan, mengaduk adonan, dan memanggang disebut...</strong></p>
+                <label class="quiz-opt"><input type="radio" name="q1" value="1"> Dekomposisi</label>
+                <label class="quiz-opt"><input type="radio" name="q1" value="0"> Abstraksi</label>
+                <label class="quiz-opt"><input type="radio" name="q1" value="0"> Algoritma</label>
+            </div>
+
+            <div class="quiz-q">
+                <p><strong>2. Lanjutkan pola berikut: 🔴 🔵 🔴 🔵 🔴 ...</strong></p>
+                <label class="quiz-opt"><input type="radio" name="q2" value="0"> 🔴 (Merah)</label>
+                <label class="quiz-opt"><input type="radio" name="q2" value="1"> 🔵 (Biru)</label>
+                <label class="quiz-opt"><input type="radio" name="q2" value="0"> 🟢 (Hijau)</label>
+            </div>
+
+            <div class="quiz-q">
+                <p><strong>3. Saat akan pergi berenang, kamu hanya membawa baju renang dan handuk, lalu meninggalkan buku pelajaran. Ini contoh penerapan...</strong></p>
+                <label class="quiz-opt"><input type="radio" name="q3" value="0"> Pengenalan Pola</label>
+                <label class="quiz-opt"><input type="radio" name="q3" value="1"> Abstraksi</label>
+                <label class="quiz-opt"><input type="radio" name="q3" value="0"> Dekomposisi</label>
+            </div>
+
+            <div class="quiz-q">
+                <p><strong>4. Urutan langkah-langkah logis untuk menyelesaikan masalah disebut...</strong></p>
+                <label class="quiz-opt"><input type="radio" name="q4" value="1"> Algoritma</label>
+                <label class="quiz-opt"><input type="radio" name="q4" value="0"> Dekomposisi</label>
+                <label class="quiz-opt"><input type="radio" name="q4" value="0"> Coding</label>
+            </div>
+
+            <button type="button" class="btn" onclick="hitungDanKirim()">Selesai & Kirim Nilai ke Guru 🚀</button>
+        </form>
+
+        <div id="hasilAkhir" class="result-box" style="display:none;"></div>
+    </div>
+</div>
+
+<script>
+    // GANTI URL INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+    const SCRIPT_URL = "https://script.google.com/macros/s/GANTI_DENGAN_URL_WEB_APP_ANDA/exec";
+
+    let urutanUser = [];
+    let skorGame = 0;
+
+    function showTab(tabId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if(btn) btn.classList.add('active');
+    }
+
+    function mulaiBelajar() {
+        const nama = document.getElementById('namaSiswa').value.trim();
+        if (!nama) {
+            alert("Isi nama lengkapmu dulu ya!");
+            return;
+        }
+        showTab('materi', document.querySelectorAll('.tab-btn')[1]);
+    }
+
+    function pilihLangkah(el, nomor) {
+        if (el.style.display === 'none') return;
+        urutanUser.push(nomor);
+        el.style.display = 'none';
+        
+        const box = document.getElementById('urutanDipilih');
+        if (urutanUser.length === 1) box.innerHTML = "";
+        box.innerHTML += `<div>✅ ${el.innerText}</div>`;
+
+        if (urutanUser.length === 4) {
+            const feedback = document.getElementById('feedbackGame');
+            if (urutanUser.join(',') === "1,2,3,4") {
+                skorGame = 100;
+                feedback.style.color = "#059669";
+                feedback.innerText = "🎉 Hebat! Algoritmamu 100% tepat! (Skor Game: 100)";
+            } else {
+                skorGame = 50;
+                feedback.style.color = "#DC2626";
+                feedback.innerText = "😅 Urutannya masih terbalik. Coba klik 'Ulangi Urutan' ya!";
+            }
+        }
+    }
+
+    function resetGame() {
+        urutanUser = [];
+        skorGame = 0;
+        document.getElementById('urutanDipilih').innerHTML = "<em>Urutan pilihanmu akan muncul di sini...</em>";
+        document.getElementById('feedbackGame').innerText = "";
+        document.querySelectorAll('.step-item').forEach(el => el.style.display = 'flex');
+    }
+
+    function hitungDanKirim() {
+        const nama = document.getElementById('namaSiswa').value.trim() || "Siswa Tanpa Nama";
+        const kelas = document.getElementById('kelasSiswa').value;
+        
+        let benar = 0;
+        for (let i = 1; i <= 4; i++) {
+            const ans = document.querySelector(`input[name="q${i}"]:checked`);
+            if (ans && ans.value === "1") benar++;
+        }
+        const nilaiKuis = benar * 25;
+
+        const hasilDiv = document.getElementById('hasilAkhir');
+        hasilDiv.style.display = 'block';
+        hasilDiv.innerHTML = `
+            <h3>🏆 Hasil Belajar: ${nama} (${kelas})</h3>
+            <p>Skor Game Algoritma: <strong>${skorGame}</strong></p>
+            <p>Nilai Kuis: <strong>${nilaiKuis} / 100</strong></p>
+            <p id="statusKirim">⏳ Menyimpan nilai ke Google Spreadsheet...</p>
+        `;
+
+        // Kirim data ke Google Spreadsheet
+        if (SCRIPT_URL.includes("GANTI_DENGAN")) {
+            document.getElementById('statusKirim').innerText = "ℹ️ Mode Preview: Pasang URL Apps Script agar nilai otomatis masuk ke Google Sheets.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("nama", nama);
+        formData.append("kelas", kelas);
+        formData.append("skorGame", skorGame);
+        formData.append("nilaiKuis", nilaiKuis);
+
+        fetch(SCRIPT_URL, { method: 'POST', body: formData })
+            .then(res => {
+                document.getElementById('statusKirim').innerText = "✅ Nilai berhasil tercatat di Google Spreadsheet Guru!";
+            })
+            .catch(err => {
+                document.getElementById('statusKirim').innerText = "⚠️ Gagal mengirim ke server, silakan screenshot hasil ini.";
+            });
+    }
+</script>
+
+</body>
+</html>
